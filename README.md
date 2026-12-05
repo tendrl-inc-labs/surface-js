@@ -444,5 +444,6 @@ try {
 
 ## Requirements
 
-- Node.js 18+ or modern browser
-- `zod` ^3.22
+- Node.js 20+ or modern browser
+- `zod` ^4.6.7 (installed with the SDK)
+- TypeScript 5.5+ if you use the types

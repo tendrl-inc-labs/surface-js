@@ -406,7 +406,7 @@ export class SurfaceClient {
    * Validate a reply body. A body that is JSON but not the shape the SDK
    * expects is no real answer either.
    */
-  private parse<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, reply: Reply): T {
+  private parse<T>(schema: z.ZodType<T>, reply: Reply): T {
     const parsed = schema.safeParse(reply.body);
     if (!parsed.success) {
       throw new SurfaceUnavailableError(

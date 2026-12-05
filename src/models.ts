@@ -69,7 +69,7 @@ export const OletoolsResultSchema = z.object({
   auto_exec: z.boolean().optional(),
   dde_found: z.boolean().optional(),
   indicators: z.array(z.union([AnalysisIndicatorSchema, z.string()])).optional(),
-  analysis_results: z.union([z.record(z.unknown()), z.array(z.unknown())]).optional(),
+  analysis_results: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional(),
   error: z.string().optional(),
 });
 export type OletoolsResult = z.infer<typeof OletoolsResultSchema>;
@@ -77,8 +77,8 @@ export type OletoolsResult = z.infer<typeof OletoolsResultSchema>;
 export const StaticAnalysisResultSchema = z.object({
   fileType: z.string(),
   indicators: z.array(z.string()).optional(),
-  metadata: z.record(z.unknown()).optional(),
-  documentInfo: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
+  documentInfo: z.record(z.string(), z.unknown()).optional(),
 });
 export type StaticAnalysisResult = z.infer<typeof StaticAnalysisResultSchema>;
 
@@ -95,7 +95,7 @@ export const ActionRiskSchema = z
     mode: z.string().optional(), // "shadow" | "on"
     calls: z.number().optional(),
     modelVersion: z.string().optional(),
-    record: z.record(z.unknown()).optional(), // normalized action; opaque
+    record: z.record(z.string(), z.unknown()).optional(), // normalized action; opaque
   })
   .passthrough();
 export type ActionRisk = z.infer<typeof ActionRiskSchema>;
