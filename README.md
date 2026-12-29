@@ -287,6 +287,8 @@ import { scanMiddleware } from "@tendrl/surface";
 app.use("/api", scanMiddleware(client)); // rejects what Surface recommends blocking (reject defaults to ["Block"])
 ```
 
+Mount it after the body parser for the routes it covers (`express.json()`, `express.raw({ type: "*/*" })`, ...). A body no parser read cannot be scanned: it is reported to `onError`, and refused when `failOpen` is false.
+
 For agent-to-agent or outbound HTTP scanning, `createSafeFetch` wraps `fetch` to scan request and/or response bodies:
 
 ```typescript
